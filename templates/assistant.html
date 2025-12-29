@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistant IA - Algérie Télécom</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">   
+</head>
+<body>
+    <!-- MINIMAL HEADER -->
+    <header class="minimal-header">
+        <div class="brand-minimal">
+            <div class="logo-minimal">
+                <i class="fas fa-satellite-dish"></i>
+            </div>
+            <div class="brand-text-minimal">
+                <h2>Assistant IA</h2>
+                <div class="subtitle">Algérie Télécom</div>
+            </div>
+        </div>
+        
+        <div class="header-actions-minimal">
+            <div class="status-dot-minimal"></div>
+            <div class="lang-toggle-minimal" id="langToggleMinimal">
+                <i class="fas fa-language"></i>
+                <span id="langDisplayMinimal">FR</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CHAT CONTAINER -->
+    <div class="chat-container-minimal">
+        <!-- Conversation Area -->
+        <div class="conversation-area" id="conversationArea">
+            <!-- Welcome Card -->
+            <div class="welcome-card">
+                <h1 id="welcomeTitle">Recherche Conversationnelle</h1>
+                <p id="welcomeDesc">Posez votre question en langage naturel (Français ou Arabe)</p>
+                
+                <div class="example-prompts-minimal">
+                    <div class="prompt-card" data-prompt="offres mobile">
+                        <strong>Quelles offres mobile avez-vous ?</strong>
+                        <span>Découvrez nos forfaits mobiles adaptés à vos besoins</span>
+                    </div>
+                    <div class="prompt-card" data-prompt="entreprise 50">
+                        <strong>Prix pour une entreprise de 50 salariés</strong>
+                        <span>Solutions professionnelles avec débits garantis</span>
+                    </div>
+                    <div class="prompt-card" data-prompt="fibre">
+                        <strong>Comparer les forfaits fibre</strong>
+                        <span>Analyser les meilleures offres internet haute vitesse</span>
+                    </div>
+                    <div class="prompt-card" data-prompt="ngbss">
+                        <strong>Comment activer une offre NGBSS ?</strong>
+                        <span>Guide étape par étape pour les agents AT</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Container -->
+            <div class="messages-container-minimal" id="messagesMinimal">
+                <!-- Messages will appear here -->
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator-minimal" id="typingMinimal">
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+                <span id="typingText">Assistant rédige...</span>
+            </div>
+        </div>
+
+        <!-- Minimal Input Area -->
+        <div class="input-area-minimal">
+            <div class="input-wrapper-minimal">
+                <textarea 
+                    id="userInputMinimal" 
+                    placeholder="Posez votre question en langage naturel..."
+                    rows="1"
+                ></textarea>
+                <button id="sendBtnMinimal" class="send-btn-minimal" title="Envoyer">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="input-hint-minimal">
+                <div class="hint-text">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>created by: Ghada Nemouchi</span>
+                </div>
+                <div class="back-link-minimal" style="justify-content: flex-start; padding-left: 10rem;">
+                        <a href="/" class="back-btn">
+                            <i class="fas fa-arrow-left"></i>
+                            <span>Retour au dashboard principal </span>
+                        </a>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        // ===== ELEMENTS =====
+        const conversationArea = document.getElementById('conversationArea');
+        const messagesContainer = document.getElementById('messagesMinimal');
+        const userInput = document.getElementById('userInputMinimal');
+        const sendBtn = document.getElementById('sendBtnMinimal');
+        const langToggle = document.getElementById('langToggleMinimal');
+        const langDisplay = document.getElementById('langDisplayMinimal');
+        const typingIndicator = document.getElementById('typingMinimal');
+        const typingText = document.getElementById('typingText');
+        const promptCards = document.querySelectorAll('.prompt-card');
+        const welcomeTitle = document.getElementById('welcomeTitle');
+        const welcomeDesc = document.getElementById('welcomeDesc');
+        
+        // ===== STATE =====
+        let currentLanguage = 'fr';
+        
+        // ===== FUNCTIONS =====
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'fr' ? 'ar' : 'fr';
+            const isArabic = currentLanguage === 'ar';
+            
+            // Update display
+            langDisplay.textContent = isArabic ? 'AR' : 'FR';
+            
+            // Update input placeholder
+            userInput.placeholder = isArabic 
+                ? 'اطرح سؤالك باللغة العربية...' 
+                : 'Posez votre question en langage naturel...';
+            
+            // Update typing text
+            typingText.textContent = isArabic ? 'المساعد يكتب...' : 'Assistant rédige...';
+            
+            // Update welcome text
+            welcomeTitle.textContent = isArabic ? 'بحث محادثة' : 'Recherche Conversationnelle';
+            welcomeDesc.textContent = isArabic 
+                ? 'اطرح سؤالك باللغة  (الفرنسية أو العربية)' 
+                : 'Posez votre question en langage naturel (Français ou Arabe)';
+            
+            // Update prompt cards
+            updatePromptCards(isArabic);
+        }
+        
+        function updatePromptCards(isArabic) {
+            const arabicText = {
+                'offres mobile': { strong: 'ما هي عروض الهاتف المحمول لديكم؟', desc: 'اكتشف باقات الهاتف المحمول المناسبة لاحتياجاتك' },
+                'entreprise 50': { strong: 'سعر لشركة فيها 50 موظف', desc: 'حلول احترافية بسرعات مضمونة' },
+                'fibre': { strong: 'مقارنة باقات الألياف', desc: 'تحليل أفضل عروض الإنترنت عالية السرعة' },
+                'ngbss': { strong: 'كيف أفعل عرض في NGBSS؟', desc: 'دليل خطوة بخطوة لوكلاء AT' }
+            };
+            
+            const frenchText = {
+                'offres mobile': { strong: 'Quelles offres mobile avez-vous ?', desc: 'Découvrez nos forfaits mobiles adaptés à vos besoins' },
+                'entreprise 50': { strong: 'Prix pour une entreprise de 50 salariés', desc: 'Solutions professionnelles avec débits garantis' },
+                'fibre': { strong: 'Comparer les forfaits fibre', desc: 'Analyser les meilleures offres internet haute vitesse' },
+                'ngbss': { strong: 'Comment activer une offre NGBSS ?', desc: 'Guide étape par étape pour les agents AT' }
+            };
+            
+            promptCards.forEach((card) => {
+                const promptKey = card.dataset.prompt;
+                const textData = isArabic ? arabicText[promptKey] : frenchText[promptKey];
+                
+                if (textData) {
+                    card.querySelector('strong').textContent = textData.strong;
+                    card.querySelector('span').textContent = textData.desc;
+                }
+            });
+        }
+        
+        function addMessage(text, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message-bubble ${isUser ? 'user' : 'bot'}`;
+            
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const avatarIcon = isUser ? 'user' : 'robot';
+            const sender = isUser 
+                ? (currentLanguage === 'fr' ? 'Vous' : 'أنت') 
+                : (currentLanguage === 'fr' ? 'Assistant' : 'المساعد');
+            
+            messageDiv.innerHTML = `
+                <div class="bubble-content">
+                    <div class="bubble-header">
+                        <div class="bubble-avatar">
+                            <i class="fas fa-${avatarIcon}"></i>
+                        </div>
+                        <strong>${sender}</strong>
+                        <span class="bubble-time">${time}</span>
+                    </div>
+                    <div class="bubble-text">
+                        ${formatMessageText(text)}
+                    </div>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(messageDiv);
+            conversationArea.scrollTop = conversationArea.scrollHeight;
+        }
+        
+        function formatMessageText(text) {
+            // Convert newlines to paragraphs and handle basic formatting
+            return text.split('\n').map(line => {
+                if (line.trim() === '') return '';
+                
+                // Handle bold text
+                let formattedLine = line.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                
+                // Handle bullet points
+                if (formattedLine.trim().startsWith('•')) {
+                    formattedLine = formattedLine.replace('•', '<span style="margin-right: 0.5rem;">•</span>');
+                }
+                
+                return `<p>${formattedLine}</p>`;
+            }).join('');
+        }
+        
+        function showTypingIndicator() {
+            typingIndicator.classList.add('active');
+            conversationArea.scrollTop = conversationArea.scrollHeight;
+        }
+        
+        function hideTypingIndicator() {
+            typingIndicator.classList.remove('active');
+        }
+        
+        async function askQuestion(question) {
+                if (!question.trim()) return;
+                
+                // Add user message
+                addMessage(question, true);
+                userInput.value = '';
+                userInput.style.height = 'auto';
+                
+                // Show typing indicator
+                showTypingIndicator();
+                
+                try {
+                    // Format SIMPLE pour le chatbot
+                    const response = await fetch('/api/chat', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            message: question,
+                            language: currentLanguage
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (!response.ok) {
+                        throw new Error(data.error || 'Erreur serveur');
+                    }
+                    
+                    if (data.success) {
+                        addMessage(data.reply);
+                    } else if (data.reponses) {
+                        // Format hackathon
+                        for (const offre in data.reponses) {
+                            for (const q_id in data.reponses[offre]) {
+                                addMessage(data.reponses[offre][q_id]);
+                            }
+                        }
+                    } else {
+                        addMessage("❌ Format de réponse inattendu");
+                    }
+                    
+                } catch (error) {
+                    console.error('Network Error:', error);
+                    const errorMsg = currentLanguage === 'fr' 
+                        ? "❌ Impossible de se connecter au serveur. Veuillez vérifier votre connexion." 
+                        : "❌ تعذر الاتصال بالخادم. يرجى التحقق من اتصالك.";
+                    addMessage(errorMsg);
+                } finally {
+                    // Hide typing indicator
+                    hideTypingIndicator();
+                }
+            }
+                    // ===== EVENT LISTENERS =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Focus input
+            userInput.focus();
+            
+            // Send message
+            sendBtn.addEventListener('click', () => askQuestion(userInput.value));
+            
+            // Enter to send
+            userInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    askQuestion(userInput.value);
+                }
+            });
+            
+            // Auto-resize textarea
+            userInput.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+            });
+            
+            // Toggle language
+            langToggle.addEventListener('click', toggleLanguage);
+            
+            // Prompt card clicks
+            promptCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const promptText = card.querySelector('strong').textContent;
+                    askQuestion(promptText);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

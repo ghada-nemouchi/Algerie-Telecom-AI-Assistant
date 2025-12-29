@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algérie Télécom - Assistant IA Commercial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables CSS */
+        :root {
+            --primary-blue: #0A2E5C;
+            --primary-blue-light: #1A4A8C;
+            --secondary-green: #006B4A;
+            --accent-orange: #E63946;
+            --accent-gold: #FFC107;
+            --light-gray: #F8F9FA;
+            --medium-gray: #6C757D;
+            --dark-gray: #343A40;
+            --white: #FFFFFF;
+            --border-color: #E0E0E0;
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+        }
+
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--dark-gray);
+            background: #ffffff;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .main-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 340px;
+            height: 120px;
+            padding: 20px;
+        }
+
+        
+        .logo-text {
+            font-size: 1.3rem;
+            color: white;
+            width: 100%;
+            text-align: right;
+            line-height: 1.4;
+            font-weight: 700;
+            font-family: 'Arial', sans-serif;
+        }
+       
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .main-nav a {
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .main-nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .main-nav a.active {
+            background-color: var(--secondary-green);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            width: 100%;
+        }
+
+        .chat-container {
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 75vh;
+        }
+
+        .chat-header {
+            padding: 2rem;
+            background: linear-gradient(90deg, var(--primary-blue) 0%, var(--secondary-green) 100%);
+            color: var(--white);
+        }
+
+        .chat-header h1 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .chat-header .subtitle {
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .chat-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .stat i {
+            color: var(--accent-gold);
+        }
+
+        /* Chat Body */
+        .chat-body {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            background-color: #fafafa;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .message {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .message.user .avatar {
+            background-color: var(--medium-gray);
+        }
+
+        .message-content {
+            flex: 1;
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .message.system .message-content {
+            border-left: 4px solid var(--secondary-green);
+        }
+
+        .message.user .message-content {
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .time {
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+        }
+
+        /* Quick Questions */
+        .quick-questions {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .quick-btn {
+            background-color: var(--light-gray);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quick-btn:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border-color: var(--primary-blue);
+        }
+
+        /* Chat Sidebar */
+        .chat-sidebar {
+            width: 400px;
+            padding: 2rem;
+            background-color: var(--white);
+            overflow-y: auto;
+            border-left: 1px solid var(--border-color);
+        }
+
+        .sidebar-header {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-blue);
+        }
+
+        .offers-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .offer-card {
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-color: var(--primary-blue);
+        }
+
+        .offer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .offer-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .offer-badge.health {
+            background-color: #FFE4E6;
+            color: #C53030;
+        }
+
+        .offer-relevance {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .offer-card h4 {
+            color: var(--primary-blue);
+            margin-bottom: 0.25rem;
+        }
+
+        .offer-partner {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .offer-desc {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .offer-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .offer-date {
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .btn-details {
+            background-color: var(--white);
+            border: 1px solid var(--primary-blue);
+            color: var(--primary-blue);
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-details:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* Chat Input */
+        .chat-input-container {
+            border-top: 1px solid var(--border-color);
+            padding: 1.5rem;
+            background-color: var(--white);
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+
+        textarea#questionInput {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            resize: none;
+            transition: all 0.3s ease;
+        }
+
+        textarea#questionInput:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(10, 46, 92, 0.1);
+        }
+
+        .input-actions {
+            position: absolute;
+            right: 1rem;
+            bottom: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-action {
+            background-color: var(--light-gray);
+            border: 1px solid var(--border-color);
+            color: var(--medium-gray);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .btn-action:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border-color: var(--primary-blue);
+        }
+
+        .btn-send {
+            background-color: var(--accent-orange);
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-send:hover {
+            background-color: #c5303c;
+        }
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 1.5rem 0;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .chat-body {
+                flex-direction: column;
+            }
+            
+            .chat-sidebar {
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--border-color);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo">
+                    <span class="logo-text">Algérie Télécom</span>
+                </div>
+            </div>
+            
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="/"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="/assistant" class="active"><i class="fas fa-robot"></i> Assistant IA</a></li>
+                    <li><a href="/search"><i class="fas fa-search"></i> Recherche</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+    <div class="chat-container">
+        <!-- Upload PDF -->
+        <div class="upload-section" style="margin: 2rem; padding: 2rem; background: #F8F9FA; border-radius: 12px; border: 2px dashed #E0E0E0;">
+            <h4 style="margin-bottom: 1.5rem; color: #0A2E5C; display: flex; align-items: center; gap: 0.5rem; font-size: 1.5rem;">
+                <i class="fas fa-file-upload"></i> Ajouter un document
+            </h4>
+            <form id="uploadForm" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <input type="file" id="pdfFile" accept=".pdf" style="display: none;">
+                <label for="pdfFile" style="background: white; border: 2px dashed #6C757D; border-radius: 12px; padding: 3rem; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 1rem; color: #6C757D; transition: all 0.3s ease;">
+                    <i class="fas fa-cloud-upload-alt" style="font-size: 3rem;"></i>
+                    <span style="font-size: 1.2rem;">Glisser un PDF ou cliquer pour sélectionner</span>
+                    <span style="font-size: 0.9rem; color: #0A2E5C;">Formats supportés: .pdf</span>
+                </label>
+                <button type="submit" style="background: #006B4A; color: white; border: none; padding: 1rem; border-radius: 8px; cursor: pointer; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-size: 1.1rem; transition: background 0.3s ease;">
+                    <i class="fas fa-index"></i> Indexer le document
+                </button>
+            </form>
+        </div>
+    </div>
+</main>
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-satellite-dish"></i>
+                <span>Algérie Télécom © 2025 </span>
+            </div>
+            <div class="footer-links">
+                <!-- <a href="#"><i class="fas fa-shield-alt"></i> Sécurité</a>
+                <a href="#"><i class="fas fa-question-circle"></i> Aide</a> -->
+                <!-- <a href="#"><i class="fas fa-cog"></i> Paramètres</a> -->
+                 <a> by Ghada Nemouchi</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Configuration
+        const API_BASE = '/api';
+        
+        // DOM Elements
+        const chatMessages = document.getElementById('chatMessages');
+        const questionInput = document.getElementById('questionInput');
+        const askBtn = document.getElementById('askBtn');
+        const uploadForm = document.getElementById('uploadForm');
+
+        // Fonction pour ajouter un message
+        function addMessage(content, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'system'}`;
+            
+            const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            messageDiv.innerHTML = `
+                <div class="avatar">
+                    <i class="fas fa-${isUser ? 'user' : 'robot'}"></i>
+                </div>
+                <div class="message-content">
+                    <div class="message-header">
+                        <strong>${isUser ? 'Vous' : 'Assistant Commercial'}</strong>
+                        <span class="time">${timestamp}</span>
+                    </div>
+                    <p>${content}</p>
+                </div>
+            `;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Fonction pour poser une question
+        async function askQuestion(question) {
+            if (!question.trim()) return;
+            
+            // Afficher la question
+            addMessage(question, true);
+            
+            // Effacer le champ
+            questionInput.value = '';
+            
+            // Afficher chargement
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = 'message system';
+            loadingDiv.innerHTML = `
+                <div class="avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <div class="message-header">
+                        <strong>Assistant Commercial</strong>
+                        <span class="time">${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                    </div>
+                    <p><i class="fas fa-spinner fa-spin"></i> Recherche en cours...</p>
+                </div>
+            `;
+            chatMessages.appendChild(loadingDiv);
+            
+            try {
+                const response = await fetch(`${API_BASE}/ask`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ question: question })
+                });
+                
+                chatMessages.removeChild(loadingDiv);
+                
+                if (!response.ok) throw new Error(`Erreur HTTP: ${response.status}`);
+                
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    addMessage(data.answer);
+                } else {
+                    addMessage(`Désolé, une erreur s'est produite: ${data.error}`);
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                if (loadingDiv.parentNode === chatMessages) {
+                    chatMessages.removeChild(loadingDiv);
+                }
+                addMessage("Désolé, le service est temporairement indisponible.");
+            }
+        }
+
+        // Questions rapides
+        function askQuickQuestion(question) {
+            questionInput.value = question;
+            askQuestion(question);
+        }
+
+        // Gestion upload
+        if (uploadForm) {
+            uploadForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const fileInput = document.getElementById('pdfFile');
+                if (!fileInput.files[0]) {
+                    alert('Veuillez sélectionner un fichier PDF');
+                    return;
+                }
+                
+                const formData = new FormData();
+                formData.append('file', fileInput.files[0]);
+                
+                try {
+                    const response = await fetch(`${API_BASE}/index`, {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.status === 'success') {
+                        addMessage(`✅ Document "${data.file}" indexé avec succès!`);
+                        uploadForm.reset();
+                    } else {
+                        alert(`Erreur: ${data.error}`);
+                    }
+                } catch (error) {
+                    console.error('Erreur upload:', error);
+                    alert('Erreur lors de l\'upload');
+                }
+            });
+        }
+
+        // Événements
+        questionInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                askQuestion(questionInput.value);
+            }
+        });
+
+        askBtn.addEventListener('click', () => {
+            askQuestion(questionInput.value);
+        });
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            questionInput.focus();
+        });
+    </script>
+</body>
+</html>
