@@ -1,5 +1,7 @@
 # 🤖 Assistant IA Commercial – Algérie Télécom
 
+## 🏆 Hackathon Intelligence Artificielle & Automatisation – 2025
+
 ## 📌 Description
 This project is an **AI-powered commercial assistant** designed to help Algérie Télécom agents quickly retrieve relevant offers and information from internal PDF documents.
 
@@ -54,7 +56,7 @@ The assistant is based on a **RAG (Retrieval-Augmented Generation) architecture*
 
 ```bash
 # Clone repository
-git clone https://github.com/ghada-nemouchi/Algerie-Telecom-AI-Assistant.git
+git clone https://github.com/YOUR_USERNAME/Algerie-Telecom-AI-Assistant.git
 cd Algerie-Telecom-AI-Assistant
 
 # Install dependencies
